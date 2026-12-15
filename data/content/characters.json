@@ -1,0 +1,107 @@
+[
+    {
+        "name": "Acolyte",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Acrid",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Artificer",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Bandit",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Captain",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "CHEF",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Commando",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Drifter",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Enforcer",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Engineer",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "False Son",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Heretic",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Huntress",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Loader",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Mercenary",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "MUL-T",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Operator",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Railgunner",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "REX",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Seeker",
+        "base_hp": 0,
+        "base_damage": 0
+    },
+    {
+        "name": "Void Fiend",
+        "base_hp": 0,
+        "base_damage": 0
+    }
+]

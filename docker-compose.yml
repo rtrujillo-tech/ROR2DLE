@@ -1,0 +1,21 @@
+services:
+  ror2dle:
+    build: .
+    container_name: ror2dle
+    restart: unless-stopped
+    networks:
+      - proxy  # MUST match your existing Traefik network name
+    labels:
+      - "traefik.enable=true"
+      # Change this to your actual domain or subdomain
+      - "traefik.http.routers.ror2dle.rule=Host(`ror2dle.duckdns.org`)"
+      # Matches your Traefik entrypoint (usually websecure or https)
+      - "traefik.http.routers.ror2dle.entrypoints=websecure"
+      # Matches your Traefik cert resolver name (e.g., letsencrypt, myresolver)
+      - "traefik.http.routers.ror2dle.tls.certresolver=letsencrypt"
+      # Tells Traefik to send traffic to port 80 inside this container
+      - "traefik.http.services.ror2dle.loadbalancer.server.port=80"
+
+networks:
+  proxy:
+    external: true

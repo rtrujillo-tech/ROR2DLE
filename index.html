@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROR2DLE</title>
+    <link rel="icon" type="image/x-icon" href="./assets/images/ror2_logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body class="flex flex-col items-center pt-8 px-4 relative overflow-x-hidden">
+
+    <!-- SLIDING BANNER -->
+    <div id="game-banner" class="fixed top-0 left-0 w-full z-[200] text-center py-4 font-bold text-xl uppercase tracking-widest shadow-lg">
+        <!-- Text injected by JS -->
+    </div>
+
+    <!-- HEADER -->
+    <div class="w-full max-w-7xl flex flex-col items-center pb-6 mb-4">
+        <h1 class="text-6xl font-bold mb-6 title-glow uppercase">ROR2DLE</h1>
+        <div class="flex gap-4">
+            <button id="btn-how-to" class="btn-modern">How to Play</button>
+            <button id="btn-stats" class="btn-modern">Stats</button>
+        </div>
+    </div>
+
+    <!-- GAME AREA -->
+    <div class="w-full max-w-7xl flex flex-col items-center gap-6 relative z-10">
+
+        <!-- HINT BUTTONS SECTION -->
+        <div class="w-full max-w-4xl flex flex-col items-center gap-4">
+            <div class="flex flex-col md:flex-row gap-4 w-full justify-center">
+                <button id="hint-unlock" class="btn-modern flex-1 disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+		    Hint 1: Unlock <span class="hint-counter text-xs text-gray-400 block mt-1"></span>
+		</button>
+		<button id="hint-rarity" class="btn-modern flex-1 disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+		    Hint 2: Rarity <span class="hint-counter text-xs text-gray-400 block mt-1"></span>
+		</button>
+		<button id="hint-desc" class="btn-modern flex-1 disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+		    Hint 3: Description <span class="hint-counter text-xs text-gray-400 block mt-1"></span>
+		</button>
+            </div>
+
+            <!-- Hint Reveal Area -->
+            <div id="hint-display" class="hidden w-full ror-panel p-4 text-center mt-2 border-[#05d9e8] flex flex-col gap-4">
+                <div id="hint-panel-unlock" class="hidden">
+                    <p class="text-[#05d9e8] text-sm mb-1 uppercase tracking-[0.2em] font-bold">Hint 1: Unlock</p>
+                    <p class="text-lg text-white leading-relaxed" id="hint-text-unlock"></p>
+                </div>
+                <div id="hint-panel-rarity" class="hidden">
+                    <p class="text-[#05d9e8] text-sm mb-1 uppercase tracking-[0.2em] font-bold">Hint 2: Rarity</p>
+                    <p class="text-lg text-white leading-relaxed" id="hint-text-rarity"></p>
+                </div>
+                <div id="hint-panel-desc" class="hidden">
+                    <p class="text-[#05d9e8] text-sm mb-1 uppercase tracking-[0.2em] font-bold">Hint 3: Description</p>
+                    <p class="text-lg text-white leading-relaxed" id="hint-text-desc"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="w-full max-w-2xl relative">
+            <input type="text" id="searchInput" placeholder="Enter item designation..."
+                class="w-full bg-[#0a0f1c]/90 text-white text-lg px-4 py-3 outline-none border border-[#2a3b5c] focus:border-[#05d9e8] transition-all shadow-md placeholder-gray-500"
+                style="clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);"
+                autocomplete="off">
+            <div id="results"
+                class="absolute w-full mt-2 max-h-60 overflow-y-auto bg-[#111827] border border-[#2a3b5c] shadow-2xl hidden z-50"
+                style="clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);"></div>
+        </div>
+
+        <!-- 5-Column Guess Grid Headers -->
+        <div class="w-full grid grid-cols-6 gap-2 mt-4 text-center text-xs font-bold text-[#05d9e8] uppercase tracking-wider">
+            <div>Item</div>
+            <div>Rarity</div>
+	    <div>Color</div>
+            <div>Category</div>
+            <div>Stacking</div>
+            <div>DLC</div>
+        </div>
+
+        <!-- Guess Grid Container -->
+        <div id="guessGrid" class="w-full flex flex-col gap-2 mb-12">
+            <div class="text-center text-gray-400 italic mt-4" id="empty-state">Awaiting input...</div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="modal-how-to" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
+        <div class="ror-panel max-w-lg w-full p-8 relative">
+            <h2 class="text-4xl text-white mb-4 border-b border-gray-700 pb-2 uppercase">How to Play</h2>
+            <p class="text-gray-300 mb-6 text-sm">Identify the Risk of Rain 2 item in 6 tries. Green means exact match. Orange means partial match.</p>
+            <button class="close-modal btn-modern w-full mt-4 py-3">Understood</button>
+        </div>
+    </div>
+
+    <div id="modal-stats" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
+        <div class="ror-panel max-w-md w-full p-8 relative">
+            <h2 class="text-4xl text-white mb-4 border-b border-gray-700 pb-2 uppercase">Statistics</h2>
+            <p class="text-gray-300 mb-6 text-center py-8">Stats tracking coming soon...</p>
+            <button class="close-modal btn-modern w-full py-3">Close</button>
+        </div>
+    </div>
+    <script src="./assets/js/script.js"></script>
+</body>
+</html>
