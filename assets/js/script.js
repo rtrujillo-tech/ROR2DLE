@@ -163,12 +163,22 @@
             }
 
             if (fieldName === 'color') {
-                const guessColors  = guessVal.split('/').map(s => s.trim()).filter(Boolean);
-                const secretColors = secretVal.split('/').map(s => s.trim()).filter(Boolean);
-                return guessColors.some(c => secretColors.includes(c));
+                if (fieldName === 'color') {
+                    const guessColors  = normalizeColors(guessedItem.color);
+                    const secretColors = normalizeColors(secretItem.color);
+                    return guessColors.some(c => secretColors.includes(c));
+                }
             }
 
             return false;
+        }
+
+        // One shared normalizer: lowercase, collapse spaces/punctuation inside each token
+        function normalizeColors(value) {
+            return String(value || '')
+            .split('/')
+            .map(s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim())
+            .filter(Boolean);
         }
 
         // --- UNIFIED CELL CREATOR ---
@@ -302,11 +312,14 @@
             row.appendChild(createCell(tierText, tierMatch));
 
              // 3. Color
-            const colorDisplay = guessedItem.color
-            ? String(guessedItem.color).trim().toUpperCase()
-            : 'Unknown';
-            const colorMatch = (guessedItem.color === secretItem.color) ? 'exact' :
-            (checkPartialMatch(guessedItem, secretItem, 'color') ? 'partial' : 'none');
+            const guessColors  = normalizeColors(guessedItem.color);
+            const secretColors = normalizeColors(secretItem.color);
+
+            const colorMatch =
+            (guessColors.length > 0 && guessColors.join('/') === secretColors.join('/')) ? 'exact' :
+            (guessColors.some(c => secretColors.includes(c)) ? 'partial' : 'none');
+
+            const colorDisplay = guessedItem.color ? String(guessedItem.color).trim().toUpperCase() : 'Unknown';
             row.appendChild(createCell(colorDisplay, colorMatch));
 	    
 	     // 4. Category
