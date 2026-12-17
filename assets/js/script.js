@@ -249,6 +249,7 @@
         // ------------------
 
         function submitGuess(guessedItem) {
+            console.log('GUESS color:', JSON.stringify(guessedItem.color), '| SECRET color:', JSON.stringify(secretItem.color));
             if (!secretItem) return; // Data not loaded yet
             if (guessCount >= 1000) return;
 
