@@ -53,21 +53,21 @@
                 // 🚨 TESTING MODE 🚨
 
                 // OPTION 1: Pick a random item that has categories
-                const testableItems = itemsData.filter(item => item.category && item.category !== 'None' && item.category !== '');
+                //const testableItems = itemsData.filter(item => item.category && item.category !== 'None' && item.category !== '');
 
                 // Safety net: if no items have categories, fall back to the whole list so it doesn't crash
-                const pool = testableItems.length > 0 ? testableItems : itemsData;
-                secretItem = pool[Math.floor(Math.random() * pool.length)];
+                //const pool = testableItems.length > 0 ? testableItems : itemsData;
+                //secretItem = pool[Math.floor(Math.random() * pool.length)];
 
                 // OPTION 2: Hardcode a specific item (Uncomment the line below to use this instead)
-                // secretItem = itemsData.find(i => i.name === "Ukulele");
+                //secretItem = itemsData.find(i => i.name === "Defense Nucleus");
 
                 // ---------------------------------------------------------
                 // (The daily seed logic is disabled for testing)
-                // const today = new Date();
-                // const dateString = `${today.getFullYear()}${today.getMonth() + 1}${today.getDate()}`;
-                // const seed = parseInt(dateString);
-                // secretItem = itemsData[seed % itemsData.length];
+                const today = new Date();
+                const dateString = `${today.getFullYear()}${today.getMonth() + 1}${today.getDate()}`;
+                const seed = parseInt(dateString);
+                secretItem = itemsData[seed % itemsData.length];
                 // ---------------------------------------------------------
 
                 console.log("Secret Item:", secretItem.name, "| Category:", secretItem.category);
