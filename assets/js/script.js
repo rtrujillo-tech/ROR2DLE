@@ -162,6 +162,12 @@
                 return getBase(guessVal) === getBase(secretVal);
             }
 
+            if (fieldName === 'color') {
+                const guessColors  = guessVal.split('/').map(s => s.trim()).filter(Boolean);
+                const secretColors = secretVal.split('/').map(s => s.trim()).filter(Boolean);
+                return guessColors.some(c => secretColors.includes(c));
+            }
+
             return false;
         }
 
@@ -295,8 +301,12 @@
             row.appendChild(createCell(tierText, tierMatch));
 
              // 3. Color
-   	    const colorMatch = (guessedItem.color === secretItem.color) ? 'exact' : 'none';
-	    row.appendChild(createCell(guessedItem.color || 'Unknown', colorMatch));
+            const colorDisplay = guessedItem.color
+            ? String(guessedItem.color).trim().toUpperCase()
+            : 'Unknown';
+            const colorMatch = (guessedItem.color === secretItem.color) ? 'exact' :
+            (checkPartialMatch(guessedItem, secretItem, 'color') ? 'partial' : 'none');
+            row.appendChild(createCell(colorDisplay, colorMatch));
 	    
 	     // 4. Category
             const catMatch = (guessedItem.category === secretItem.category) ? 'exact' :
