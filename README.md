@@ -80,6 +80,10 @@ ROR2DLE was a fun passion project me and my friends made, and was largely archit
 - Some items have edge case problems when scraping from the wiki, this is why the [scraper](.assets/scraper) folder is a mess of python scripts, and often time requires manual intervention
 - 'Lunar Equipment' should not be a rarity as it only applies to Spinel Tonic as of right now, and is either too easy or too hard to guess depending on the situation.
 - As the 'Unlock' hint gets removed, the database and json need to be updated to remove the now deprecated 'Unlock' column of their info tables.
+- Need to add colored backgrounds for Elite Aspects, Pages, and other obscure items
+- Need to update the docs directory with more present-day information about the game, docs are still in early iterations of the game
+- Need to add a 'You Win!' screen that does not allow item searching after victory
+- Need to add adjustments to the 'How to Play' section of the game
 
 ---
 
