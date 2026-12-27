@@ -56,12 +56,30 @@ ROR2DLE was a fun passion project me and my friends made, and was largely archit
 - 🎨 **ROR2-inspired visual identity** — Bombardier font, dark atmospheric theme, cyan glow
 - ⚙️ **Zero frameworks** — pure HTML/CSS/JS with Tailwind utilities only
 
+## 🎮 How to Play
+
+1. **Guess an item!** — every day, a hidden item is chosen. Guess one at random to start yourself off and get some clues. 
+2. **Search** — type in more item names based on what breadcrumbs the game gives you, trying to deduce the secret item in as few guesses as possible.
+3. **Read the feedback** — each guess is scored across **five attributes**: rarity tier, item color, stack behavior, DLC source, and category.
+   - ✅ green = exact match
+   - 🟠 orange = partial match
+   - ↕ arrows = the true item's value is higher or lower than your guess (only applies to Common, Uncommon, Legendary, and Boss items. Boss items and Legendary items are given equal rarity weight, and void items keep the rarity of the item they corrupt.)
+4. **Deduce & repeat** — narrow it down until the grid lights up. Win in as few guesses as you can. If you get stuck, use the hints available to you to solve it!
+
 ## 🧰 WIP
+
 - 📊 **Guess statistics** - tracking per player guess history, average guesses, etc.
 - 🎼 **Guess that soundtrack** - Guess the title of the given soundtrack based on snippets of the song
 - 👹 **Guess that silhouette** - Guess which enemy is hidden in shadow
 - 👥 **Size it up!** - [magnitudle](https://magnitudle.com/) inspired size-it-up type game
 - ...and more!
+
+## 🚧 Known Problems
+
+- In their current form, Hints are fairly weak and useless. Switching out unlock hint for rarity and adding a color hint
+- Some items have edge case problems when scraping from the wiki, this is why the [scraper](.assets/scraper) folder is a mess of python scripts, and often time requires manual intervention
+- 'Lunar Equipment' should not be a rarity as it only applies to Spinel Tonic as of right now, and is either too easy or too hard to guess depending on the situation.
+- As the 'Unlock' hint gets removed, the database and json need to be updated to remove the now deprecated 'Unlock' column of their info tables.
 
 ---
 
