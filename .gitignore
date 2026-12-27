@@ -1,0 +1,35 @@
+# ── OS cruft ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor / IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Backup & scratch files ───────────────────────────────
+*.bak
+*.copy.*
+indexcopy.txt
+*.tmp
+
+# ── Local environment & secrets ──────────────────────────
+.env
+.env.*
+*.local
+
+# ── Deploy / runtime artifacts ───────────────────────────
+*.log
+
+# ── Raw data & heavy assets (keep the repo lean) ─────────
+data/raw/
+*.sqlite
+*.db
+*.ps1
+
+# ── Node tooling (if you ever add a build step) ──────────
+node_modules/
+dist/
