@@ -12,7 +12,7 @@
 
 ## What It Is
 
-[ROR2DLE](ror2dle.duckdns.org) challenges players to identify a hidden *Risk of Rain 2* item. Every day, a random
+[ROR2DLE](https://ror2dle.duckdns.org/) challenges players to identify a hidden *Risk of Rain 2* item. Every day, a random
 item is chosen from json produced by a SQL database. The user is given **five
 attributes** — rarity tier, item color, stack behavior, DLC source, and item category — every 
 time they input a guess. Exact matches, partial matches, higher/lower rarity
